@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Forecast</title>
+  <meta name="description" content="Current weather, hourly and 7-day forecast for any city, or for your own location.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-sky="clear-day">
+  <main class="app">
+    <header class="top">
+      <h1>Weather</h1>
+      <div class="units" role="group" aria-label="Temperature unit">
+        <button type="button" data-unit="celsius" aria-pressed="true">°C</button>
+        <button type="button" data-unit="fahrenheit" aria-pressed="false">°F</button>
+      </div>
+    </header>
+
+    <form id="search-form" class="search" novalidate>
+      <div class="search-row">
+        <label for="city-input" class="sr-only">City name</label>
+        <input id="city-input" type="text" placeholder="Search a city, e.g. Pune" autocomplete="off" aria-describedby="input-error">
+        <button id="search-btn" class="btn" type="submit">Search</button>
+        <button id="locate-btn" class="btn btn-ghost" type="button">📍 Use my location</button>
+      </div>
+      <p id="input-error" class="field-error" role="alert"></p>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="loading" class="loading" hidden><span class="spinner" aria-hidden="true"></span> Loading weather…</div>
+
+    <section id="result" hidden>
+      <article class="card now" aria-label="Current weather">
+        <div class="now-main">
+          <p id="place" class="place"></p>
+          <p id="local-time" class="muted"></p>
+          <div class="now-temp">
+            <span id="cur-icon" class="big-icon" role="img" aria-label=""></span>
+            <span id="cur-temp" class="temp"></span>
+          </div>
+          <p id="cur-desc" class="desc"></p>
+        </div>
+        <dl class="stats">
+          <div><dt>Feels like</dt><dd id="cur-feels"></dd></div>
+          <div><dt>Humidity</dt><dd id="cur-humidity"></dd></div>
+          <div><dt>Wind</dt><dd id="cur-wind"></dd></div>
+          <div><dt>Rain now</dt><dd id="cur-rain"></dd></div>
+        </dl>
+      </article>
+
+      <section class="card" aria-labelledby="h-hourly">
+        <h2 id="h-hourly">Next 24 hours</h2>
+        <ul id="hourly" class="hourly"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="h-daily">
+        <h2 id="h-daily">7-day forecast</h2>
+        <ul id="daily" class="daily"></ul>
+      </section>
+    </section>
+
+    <footer class="credit">
+      Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.
+      Location names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener">BigDataCloud</a>.
+    </footer>
+  </main>
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
