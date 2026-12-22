@@ -1,0 +1,7 @@
+{
+  "name": "weather-forecast-website",
+  "version": "1.0.0",
+  "description": "Weather app with city search and automatic location detection",
+  "scripts": { "test": "node --test tests/utils.test.js" },
+  "license": "MIT"
+}
